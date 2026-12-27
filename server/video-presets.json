@@ -1,0 +1,6 @@
+{
+  "minimax-h3": { "name": "MiniMax H3", "resolutions": ["720p"], "seconds": [6, 10, 15] },
+  "seedance-2.5": { "name": "Seedance 2.5", "resolutions": ["720p", "1080p"], "seconds": [5, 10, 15] },
+  "seedance-2.0": { "name": "Seedance 2.0", "resolutions": ["720p", "1080p"], "seconds": [5, 10, 15] },
+  "seedance-2.0-mini": { "name": "Seedance 2.0 mini", "resolutions": ["720p"], "seconds": [5, 10, 15] }
+}

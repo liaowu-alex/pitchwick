@@ -1,0 +1,72 @@
+/* Use installed faces first. Map the CSS weights to Xiaomi's named VF instances. */
+@font-face {
+  font-family: MiSans;
+  src:
+    local('MiSans Regular'),
+    local('MiSans-Regular'),
+    local('MiSans'),
+    url('/fonts/MiSansVF.ttf') format('truetype');
+  font-variation-settings: 'wght' 330;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: MiSans;
+  src:
+    local('MiSans Medium'),
+    local('MiSans-Medium'),
+    url('/fonts/MiSansVF.ttf') format('truetype');
+  font-variation-settings: 'wght' 380;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: MiSans;
+  src:
+    local('MiSans Semibold'),
+    local('MiSans-Semibold'),
+    url('/fonts/MiSansVF.ttf') format('truetype');
+  font-variation-settings: 'wght' 520;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: MiSans;
+  src:
+    local('MiSans Bold'),
+    local('MiSans-Bold'),
+    url('/fonts/MiSansVF.ttf') format('truetype');
+  font-variation-settings: 'wght' 630;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-ui:
+    MiSans, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial,
+    sans-serif;
+  --type-brand: 700 22px/30px var(--font-ui);
+  --type-display: 600 20px/28px var(--font-ui);
+  --type-page: 600 18px/26px var(--font-ui);
+  --type-product: 600 16px/24px var(--font-ui);
+  --type-section: 600 16px/24px var(--font-ui);
+  --type-step: 500 14px/20px var(--font-ui);
+  --type-subhead: 600 14px/20px var(--font-ui);
+  --type-input: 400 16px/24px var(--font-ui);
+  --type-body: 400 14px/22px var(--font-ui);
+  --type-action: 600 14px/20px var(--font-ui);
+  --type-control: 500 13px/20px var(--font-ui);
+  --type-meta: 400 12px/18px var(--font-ui);
+  --type-compact: 500 12px/18px var(--font-ui);
+  --type-index: 600 11px/16px var(--font-ui);
+}
+
+@media (max-width: 690px) {
+  :root {
+    --type-display: var(--type-page);
+  }
+}
