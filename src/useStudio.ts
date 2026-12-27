@@ -18,6 +18,8 @@ import {
   turn,
   applySettings,
   example,
+  previewChat,
+  editedSession,
   advanceCard,
   cardReply,
   keepEdits,
@@ -80,8 +82,8 @@ export function useStudio(lang: Lang, owner: string, ai: boolean, open: () => vo
   const saving = useRef(0)
   const epoch = useRef(0)
   const available = location.protocol !== 'file:'
-  function save(id: string, entry?: SessionData, remove?: string) {
-    shelf.current?.write(id, entry, remove).catch(() => warn(true))
+  function save(id: string, entry?: SessionData) {
+    shelf.current?.write(id, entry).catch(() => warn(true))
   }
   function flush() {
     clearTimeout(saving.current)
@@ -91,7 +93,7 @@ export function useStudio(lang: Lang, owner: string, ai: boolean, open: () => vo
   }
   function commit(data: SessionData, defer = false) {
     report('')
-    const next = { ...data, updated: Date.now() }
+    const next = editedSession(data)
     set(next)
     clearTimeout(saving.current)
     pending.current = next
@@ -101,6 +103,14 @@ export function useStudio(lang: Lang, owner: string, ai: boolean, open: () => vo
   }
   function update(next: Partial<SessionData>) {
     commit(applySettings(d, next), true)
+  }
+  function navigate(next: SessionData) {
+    // Mode and stage changes may update an existing draft, never create one.
+    if (next.updated) commit(next)
+    else {
+      report('')
+      set(next)
+    }
   }
   function dismiss() {
     modal(undefined)
@@ -120,24 +130,19 @@ export function useStudio(lang: Lang, owner: string, ai: boolean, open: () => vo
     if (busy || (value === d.mode && !edit)) return
     dismiss()
     const next = edit && scripted(d) ? { ...d, mode: value, stage: 2 } : studioMode(d, value, lang)
-    if (d.updated) commit(next)
-    else set(next)
+    navigate(next)
   }
   function sample(key: ProductKey, market: MarketCode, channel: Channel, history = false) {
-    if (busy) return
+    if (!loaded || busy) return
     flush()
     dismiss()
     open()
-    const item = example(key, market, channel, d.mode, lang, history, history ? undefined : d)
-    if (
-      !history &&
-      !d.name &&
-      !d.features &&
-      !d.prompt &&
-      !d.link &&
-      !d.turns.length &&
-      !d.photos.length
-    )
+    if (history) {
+      set(previewChat(d, key, market, channel, lang))
+      return
+    }
+    const item = example(key, market, channel, d.mode, lang, false, d)
+    if (!d.name && !d.features && !d.prompt && !d.link && !d.turns.length && !d.photos.length)
       item.id = d.id
     commit(item)
   }
@@ -170,10 +175,9 @@ export function useStudio(lang: Lang, owner: string, ai: boolean, open: () => vo
     if (!removal) return
     const id = removal.id
     flush()
-    const active = id === d.id ? blank(d.mode) : d
-    if (id === d.id) set(active)
+    if (id === d.id) set(blank(d.mode))
     index((old) => old.filter((x) => x.id !== id))
-    save(active.updated ? active.id : '', undefined, id)
+    shelf.current?.remove(id).catch(() => warn(true))
     dismiss()
   }
   async function refresh() {
@@ -223,7 +227,7 @@ export function useStudio(lang: Lang, owner: string, ai: boolean, open: () => vo
     if (busy) return
     const next = advanceCard(d, stage, lang)
     if (typeof next === 'string') report(next)
-    else commit(next)
+    else navigate(next)
   }
   async function attach(files: File[]) {
     if (!files.length || busy) return

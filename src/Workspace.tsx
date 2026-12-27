@@ -874,8 +874,7 @@ export function Workspace({
       )}
       <div className="mkrail">
         <button className="mkbrand" onClick={() => go('home')}>
-          <img src={mediaUrl('/mark.svg')} alt="" />
-          Pitchwick
+          <img src={mediaUrl('/mark.svg')} alt="Pitchwick" />
         </button>
         <button
           className="mkcta mknew"

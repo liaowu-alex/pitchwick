@@ -1,11 +1,9 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   Clapperboard,
-  Clock3,
   Expand,
   ImagePlus,
   Images,
@@ -14,7 +12,6 @@ import {
   PencilLine,
   Send,
   SlidersHorizontal,
-  Sparkles,
   WandSparkles,
   X,
 } from 'lucide-react'
@@ -25,6 +22,7 @@ import { canOpenStep, previewBrief, shotFlow } from './board.ts'
 import { skillDescription } from './adPlan.ts'
 import { describeVideo } from './studioModels.ts'
 import {
+  isSamplePreview,
   leadFeatureIndex,
   lines,
   plan,
@@ -224,10 +222,9 @@ function ProductCard({ s, d, isPreview }: { s: S; d: SessionData; isPreview: boo
           <ul>
             {points.map((p, i) => (
               <li key={i}>
-                <Check />
                 <span>{p}</span>
                 {i === lead && points.length > 1 && (
-                  <span className="rs-tag">{t('主推', 'Lead')}</span>
+                  <span className="cb-lead">{t('主推', 'Lead')}</span>
                 )}
               </li>
             ))}
@@ -276,9 +273,6 @@ function Direction({ s, d }: { s: S; d: SessionData }) {
   return (
     <section className="cb-panel cb-direction">
       <div className="cb-inline">
-        <span className="cb-spark">
-          <Sparkles />
-        </span>
         <h2>{t('创作策略', 'Creative direction')}</h2>
         <button className="cb-skill" onClick={() => s.show('skills')} aria-haspopup="dialog">
           <WandSparkles />
@@ -288,7 +282,7 @@ function Direction({ s, d }: { s: S; d: SessionData }) {
       </div>
       <p>
         {skillDescription(d.strategy, s.lang)}{' '}
-        {(!d.script.length || d.changed) && (
+        {d.stage === 1 && (!d.script.length || d.changed) && (
           <>
             {t('第二镜突出「', 'Use shot 2 to highlight “')}
             <strong>{lines(d.features)[leadFeatureIndex(d)]}</strong>
@@ -325,16 +319,21 @@ function StrategyCard({ s }: { s: S }) {
         </h2>
         <blockquote>{proposal[0]}</blockquote>
         <p>{proposal[1]}</p>
-        <label>
-          {t('创作要求（可选）', 'Creative notes (optional)')}
+        <details className="cb-note-field">
+          <summary>
+            <ChevronRight aria-hidden />
+            {t('创作要求（可选）', 'Creative notes (optional)')}
+            {d.instructions.trim() && <span>{d.instructions}</span>}
+          </summary>
           <textarea
+            aria-label={t('创作要求（可选）', 'Creative notes (optional)')}
             rows={2}
             maxLength={1200}
             value={d.instructions}
             placeholder={t('例如，主打第 2 条卖点', 'e.g. Lead with feature 2')}
             onChange={(e) => s.update({ instructions: e.target.value })}
           />
-        </label>
+        </details>
       </section>
     </>
   )
@@ -361,7 +360,6 @@ function StoryCards({ s, review }: { s: S; review: boolean }) {
                 <b>0{i + 1}</b>
                 <h3>{title}</h3>
                 <small>
-                  <Clock3 />
                   {start}–{end}s
                 </small>
               </div>
@@ -392,7 +390,7 @@ function Handoff({ s }: { s: S }) {
     <section className="cb-panel cb-review">
       <div className="cb-inline">
         <h2>{t('交接设置', 'Handoff settings')}</h2>
-        <span className="rs-tag">{t('仅测试', 'Test only')}</span>
+        <small>{t('仅测试', 'Test only')}</small>
       </div>
       <p>
         {s.label(strategies[d.strategy])} · {describeVideo(d)} · {outlets[d.channel].ratio} ·{' '}
@@ -455,7 +453,7 @@ export function CampaignBoard({ s, children }: { s: S; children: ReactNode }) {
           <header className="cb-title cb-inline">
             <h1>{stepHeading}</h1>
             <span className="cb-counter">{stage + 1} / 4</span>
-            {demo ? (
+            {demo || isSamplePreview(d) ? (
               <span className="cb-sample-label">{t('示例预览', 'Sample preview')}</span>
             ) : d.sample ? (
               <span className="cb-sample-label">{t('示例商品', 'Sample product')}</span>

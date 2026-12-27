@@ -1,10 +1,13 @@
 import { MarketPicker, ChannelPicker, Flag } from './MarketPickers.tsx'
 import { useEffect, useRef, useState } from 'react'
+import { Button, Menu, MenuItem, MenuTrigger, Popover } from 'react-aria-components'
 import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Clapperboard,
+  ChevronRight,
+  SlidersHorizontal,
   ChevronDown,
   History,
   Coins,
@@ -29,6 +32,8 @@ import {
 import { demoAssets, catalogue, outlets, type Channel } from './markets.ts'
 import type { MarketCode, ProductKey } from './campaigns.ts'
 import {
+  currentScriptTurn,
+  isSamplePreview,
   leadFeatureIndex,
   sampleTarget,
   scripted,
@@ -43,7 +48,7 @@ import {
 } from './studioData.ts'
 import type { StudioState as S } from './useStudio.ts'
 import { ModelChoices, SkillChoices } from './StudioChoices.tsx'
-import { describeVideo, presets, videoSpec } from './studioModels.ts'
+import { describeVideo } from './studioModels.ts'
 import { Picture, Network } from './ProductMedia.tsx'
 import { download } from './files.ts'
 import { BoardSwitch, CampaignBoard } from './CampaignBoard.tsx'
@@ -98,6 +103,7 @@ function Rows({ s, rows }: { s: S; rows: Summary[] }) {
 }
 export function Recent({ s }: { s: S }) {
   const { t } = s
+  const preview = isSamplePreview(s.d) ? s.d.sample : undefined
   return (
     <div className="rs-recent">
       <button className="rs-section" onClick={() => s.show('history')}>
@@ -106,7 +112,11 @@ export function Recent({ s }: { s: S }) {
       </button>
       <Rows s={s} rows={s.rows.slice(0, 5)} />
       {!s.rows.length && (
-        <small>{t('发一条消息即可保存对话', 'Your chats will appear here.')}</small>
+        <small>
+          {preview
+            ? t('编辑或回复后自动保存。', 'Edit or reply to save a copy.')
+            : t('发一条消息即可保存对话', 'Your chats will appear here.')}
+        </small>
       )}
       {s.rows.length > 5 && (
         <button className="mka" onClick={() => s.show('history')}>
@@ -118,7 +128,8 @@ export function Recent({ s }: { s: S }) {
         <button
           className="rs-session"
           key={key}
-          disabled={!!s.busy}
+          aria-current={preview === key || undefined}
+          disabled={!s.loaded || !!s.busy}
           onClick={() => s.sample(key, m, c, true)}
         >
           <span className="rs-mini">
@@ -345,6 +356,47 @@ function SummaryBar({ s }: { s: S }) {
     </button>
   )
 }
+function ComposerSettings({ s }: { s: S }) {
+  const { d, t } = s
+  const label = t('设置', 'Settings')
+  const controls = [
+    { id: 'product', icon: Package, title: t('商品资料', 'Product details'), value: d.name },
+    {
+      id: 'skills',
+      icon: Sparkles,
+      title: t('技能', 'Skill'),
+      value: s.label(strategies[d.strategy]),
+    },
+    { id: 'models', icon: Clapperboard, title: t('模型', 'Model'), value: describeVideo(d) },
+  ] as const
+  return (
+    <MenuTrigger>
+      <Button
+        className="cb-tool"
+        aria-label={label}
+        aria-description={t('商品、技能和模型', 'Product, skill and model')}
+      >
+        <SlidersHorizontal aria-hidden />
+        <span>{label}</span>
+      </Button>
+      <Popover className="rs-options" placement="top start" offset={7} containerPadding={10}>
+        <Menu className="rs-options-list">
+          {controls.map(({ id, icon: Icon, title, value }) => (
+            <MenuItem key={id} id={id} textValue={title} onAction={() => s.show(id)}>
+              <Icon aria-hidden />
+              <span>
+                {title}
+                {value && <small>{value}</small>}
+              </span>
+              <ChevronRight aria-hidden />
+            </MenuItem>
+          ))}
+        </Menu>
+      </Popover>
+    </MenuTrigger>
+  )
+}
+
 function Composer({ s, active }: { s: S; active: boolean }) {
   const input = useRef<HTMLTextAreaElement>(null)
   const { t, d } = s
@@ -370,7 +422,7 @@ function Composer({ s, active }: { s: S; active: boolean }) {
         ref={input}
         value={d.prompt}
         maxLength={1200}
-        rows={active ? 2 : 3}
+        rows={active ? 1 : 2}
         aria-label={t('发送消息', 'Message Pitchwick')}
         placeholder={
           d.mode === 'ask'
@@ -393,8 +445,8 @@ function Composer({ s, active }: { s: S; active: boolean }) {
                   'Try “Change shot 2 to …” or “Switch to Japan”',
                 )
               : t(
-                  '粘贴亚马逊链接，或第一行输入商品名，接着分行写卖点…',
-                  'Paste an Amazon link, or type a product name followed by its features on separate lines…',
+                  '粘贴亚马逊链接，或分行输入商品名和卖点…',
+                  'Paste an Amazon link, or enter a product name and features on separate lines…',
                 )
         }
         onChange={(e) => s.update({ prompt: e.target.value })}
@@ -406,42 +458,9 @@ function Composer({ s, active }: { s: S; active: boolean }) {
         }}
       />
       <div className="cb-tools">
-        <button
-          className="rs-add"
-          title={t('商品资料', 'Product details')}
-          aria-label={t('商品资料', 'Product details')}
-          onClick={() => s.show('product')}
-        >
-          <Link2 />
-        </button>
         <AddPhotos s={s} small />
-        <span className="cb-divider" />
         <Settings s={s} />
-        <button
-          className="cb-tool"
-          aria-label={t('技能', 'Skill') + ' · ' + s.label(strategies[d.strategy])}
-          title={t('技能', 'Skill') + ' · ' + s.label(strategies[d.strategy])}
-          aria-haspopup="dialog"
-          onClick={() => s.show('skills')}
-        >
-          <Sparkles />
-          <span>{s.label(strategies[d.strategy])}</span>
-        </button>
-        <button
-          className="cb-tool"
-          aria-label={t('模型', 'Model') + ' · ' + describeVideo(d)}
-          title={t('模型', 'Model') + ' · ' + describeVideo(d)}
-          aria-haspopup="dialog"
-          onClick={() => s.show('models')}
-        >
-          <Clapperboard />
-          <span>{presets[videoSpec(d).videoModel].name}</span>
-        </button>
-        {d.mode === 'auto' && (
-          <small className="cb-format">
-            {videoSpec(d).seconds}s · {outlets[d.channel].ratio}
-          </small>
-        )}
+        <ComposerSettings s={s} />
         <BoardSwitch s={s} />
         <button
           aria-label={t('发送', 'Send')}
@@ -467,13 +486,13 @@ function Script({ script }: { script: string[] }) {
     </div>
   )
 }
-function Conversation({ s }: { s: S }) {
+function Conversation({ s, current = -1 }: { s: S; current?: number }) {
   const { d, t } = s
   return (
     <>
       {d.turns.map((x, i) => (
         <div
-          key={i}
+          key={d.id + ':' + i + ':' + x.at}
           className={'rs-msg ' + x.role}
           role="group"
           aria-label={x.role === 'assistant' ? t('创作助手', 'Assistant') : t('你', 'You')}
@@ -481,9 +500,12 @@ function Conversation({ s }: { s: S }) {
           <div>
             <div className="rs-text">{x.text}</div>
             {!!x.script?.length &&
-              (d.mode === 'ask' ? (
+              (i !== current ? (
                 <details className="cb-version">
-                  <summary>{t('查看当时的分镜', 'View this version')}</summary>
+                  <summary>
+                    <ChevronRight aria-hidden />
+                    {t('查看当时的分镜', 'View this version')}
+                  </summary>
                   <Script script={x.script} />
                 </details>
               ) : (
@@ -508,8 +530,8 @@ function BoardChat({ s }: { s: S }) {
   const canEdit = scripted(d)
   const asks = [
     t(
-      '粘贴亚马逊商品链接，或分行告诉我商品名和卖点。我会帮你整理商品图片和推广思路。',
-      'Paste an Amazon link or enter the product name and features on separate lines. I’ll organize the details on the board.',
+      '粘贴亚马逊链接，或分行输入商品名和卖点。',
+      'Paste an Amazon link or list the product name and features on separate lines.',
     ),
     t(
       '在这里试试不同的创作方向，左边的卡片会同步更新。',
@@ -584,9 +606,6 @@ function BoardChat({ s }: { s: S }) {
       >
         {!d.turns.length && (
           <div className="cb-greeting">
-            <span className="cb-welcome" aria-hidden="true">
-              <MessagesSquare />
-            </span>
             <h3>
               {valid(d)
                 ? t('聊聊这款商品', 'Let’s plan the campaign')
@@ -654,7 +673,6 @@ function Chat({ s }: { s: S }) {
       <>
         <Composer s={s} active={false} />
         <div className="rs-caption">
-          <Sparkles />
           <button className="rs-text-model" aria-haspopup="dialog" onClick={() => s.show('models')}>
             {s.useModel ? s.textModel : t('本地规划助手', 'Local planner')}
             <ChevronDown />
@@ -662,16 +680,14 @@ function Chat({ s }: { s: S }) {
           <span>
             {s.useModel
               ? t('外部对话模型可能收费。', 'Provider fees may apply.')
-              : t('免费规划分镜。', 'Free planning.')}{' '}
-            {t('测试工具需确认。', 'Confirm before spending test credits.')}
+              : t('规划分镜不扣积分。', 'Planning uses no credits.')}
           </span>
         </div>
         <Samples s={s} />
       </>
     )
-  const lastScript = [...d.turns].reverse().find((x) => x.script?.length)?.script
-  const showLast =
-    d.script.length > 0 && !d.changed && lastScript?.join('\n') !== d.script.join('\n')
+  const current = currentScriptTurn(d)
+  const showLast = scripted(d) && current < 0
   return (
     <div className="rs-thread">
       <div className="rs-flex">
@@ -685,7 +701,7 @@ function Chat({ s }: { s: S }) {
         </small>
       </div>
       <div className="rs-log" role="log" ref={log} aria-label={t('对话记录', 'Conversation')}>
-        <Conversation s={s} />
+        <Conversation s={s} current={current} />
         {showLast && (
           <>
             <b>{t('当前卡片版本', 'Current card edits')}</b>
@@ -754,8 +770,8 @@ export function Studio({ s }: { s: S }) {
               <h1>{t('今天想推广什么商品？', 'What are we selling today?')}</h1>
               <p>
                 {t(
-                  '发来商品链接或卖点，我会在对话里直接写出四个镜头。',
-                  'Share an Amazon link or a product name and features. I’ll draft four shots here in chat.',
+                  '告诉我商品信息，我会起草四个镜头。',
+                  'I’ll turn your product details into a four-shot storyboard.',
                 )}
               </p>
             </div>

@@ -1,6 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { CheckCircle2, ChevronDown, CircleUserRound, LogIn, LogOut, X } from 'lucide-react'
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronDown,
+  CircleUserRound,
+  LogIn,
+  LogOut,
+  Monitor,
+  RefreshCw,
+  TriangleAlert,
+} from 'lucide-react'
 import type { Lang } from './types.ts'
 import {
   changeSession,
@@ -13,6 +23,7 @@ import {
 import { interfaceLanguage } from './files.ts'
 import { mediaUrl } from './embedded.ts'
 import { LoginForm } from './LoginForm.tsx'
+import { MarketPreview } from './MarketPreview.tsx'
 import './account.css'
 
 export type AccountProps = {
@@ -20,7 +31,6 @@ export type AccountProps = {
   onSession: (credential?: string | LocalLogin) => Promise<void>
 }
 const standalone = location.protocol === 'file:'
-const hintKey = 'pitchwick-guest-prompt'
 
 export function SessionBoundary({ children }: { children: (p: AccountProps) => ReactNode }) {
   const [session, setSession] = useState<Session | null>(standalone ? guest : null)
@@ -97,17 +107,24 @@ export function SessionBoundary({ children }: { children: (p: AccountProps) => R
       changing.current = false
     }
   }
-  if (!session) return <main className="loading">Pitchwick</main>
+  if (!session)
+    return (
+      <main className="acct-wait" aria-busy="true">
+        <Wordmark />
+      </main>
+    )
   if (expired)
     return (
-      <main className="loading" role="alert">
+      <main className="acct-wait" role="alert">
+        <Wordmark />
         <div>
           <p>
             {zh
               ? '登录已过期或账号已切换，请重新打开工作区。'
               : 'Your session expired or changed in another tab.'}
           </p>
-          <button className="primary" onClick={() => location.reload()}>
+          <button className="acct-submit" onClick={() => location.reload()}>
+            <RefreshCw />
             {zh ? '重新打开工作区' : 'Reopen workspace'}
           </button>
         </div>
@@ -125,21 +142,6 @@ export function SessionBoundary({ children }: { children: (p: AccountProps) => R
   )
 }
 
-function showHint() {
-  try {
-    return !sessionStorage.getItem(hintKey)
-  } catch {
-    return false
-  }
-}
-function dismissHint() {
-  try {
-    sessionStorage.setItem(hintKey, '1')
-  } catch {
-    // Storage can be blocked in a private window.
-  }
-}
-
 type Props = AccountProps & {
   lang: Lang
   disabled: boolean
@@ -147,11 +149,46 @@ type Props = AccountProps & {
   editor?: boolean
   onOpen?: () => void
 }
-export function Account({ session, onSession, lang, disabled, unsaved, editor, onOpen }: Props) {
-  const { user, configured, local } = session
+function Wordmark() {
+  return (
+    <div className="logo">
+      <img src={mediaUrl('/mark.svg')} alt="Pitchwick" />
+    </div>
+  )
+}
+
+function License({ lang }: { lang: Lang }) {
+  return (
+    <a
+      className="acct-license"
+      href={mediaUrl('/licenses/MiSans-License.pdf')}
+      download="MiSans-License.pdf"
+    >
+      {lang === 'zh' ? '小米 MiSans 字体许可' : 'Xiaomi MiSans license'}
+    </a>
+  )
+}
+
+function Warning({ lang }: { lang: Lang }) {
+  return (
+    <p className="acct-warning">
+      <TriangleAlert aria-hidden />
+      {lang === 'zh'
+        ? '切换工作区会关闭未保存的内容。请先返回保存。'
+        : 'Switching workspaces closes unsaved changes. Go back to save them first.'}
+    </p>
+  )
+}
+
+export function Account(props: Props) {
+  const {
+    session: { user },
+    lang,
+    disabled,
+    onOpen,
+  } = props
   const [open, show] = useState(false)
-  const [hint, setHint] = useState(() => !editor && !user && !!(configured || local) && showHint())
-  const anchor = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
   const t = (zh: string, en: string) => (lang === 'zh' ? zh : en)
   const name = user?.name || user?.email
   const label = user
@@ -159,39 +196,18 @@ export function Account({ session, onSession, lang, disabled, unsaved, editor, o
     : standalone
       ? t('离线工作区', 'Offline workspace')
       : t('登录', 'Sign in')
-  function hideHint() {
-    setHint(false)
-    dismissHint()
-  }
-  useEffect(() => {
-    if (!hint) return
-    const outside = (e: Event) => {
-      if (!anchor.current?.contains(e.target as Node)) hideHint()
-    }
-    const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') hideHint()
-    }
-    document.addEventListener('pointerdown', outside, true)
-    document.addEventListener('focusin', outside)
-    document.addEventListener('keydown', key)
-    return () => {
-      document.removeEventListener('pointerdown', outside, true)
-      document.removeEventListener('focusin', outside)
-      document.removeEventListener('keydown', key)
-    }
-  }, [hint])
-  function launch() {
-    hideHint()
-    onOpen?.()
-    show(true)
-  }
+  const page = !user && !standalone
   return (
-    <div className="acct-anchor" ref={anchor}>
+    <div className="acct-anchor">
       <button
-        className={'acct-trigger' + (!user && !standalone ? ' acct-login' : '')}
-        onClick={launch}
-        aria-haspopup="dialog"
-        aria-expanded={open}
+        ref={trigger}
+        className={'acct-trigger' + (page ? ' acct-login' : '')}
+        onClick={() => {
+          if (!open) onOpen?.()
+          show(!open)
+        }}
+        aria-expanded={page ? undefined : open}
+        aria-controls={open ? 'acct-view' : undefined}
         aria-label={label}
         disabled={disabled}
         title={label}
@@ -206,66 +222,173 @@ export function Account({ session, onSession, lang, disabled, unsaved, editor, o
         <span className="acct-label">{name || (standalone ? t('离线', 'Offline') : label)}</span>
         {user && <ChevronDown />}
       </button>
-      {hint && !open && !disabled && (
-        <div className="acct-hint" role="region" aria-label={t('访客提示', 'Guest workspace')}>
-          <div className="acct-heading">
-            <strong>{t('你正在以访客身份使用', 'You’re in guest mode')}</strong>
-            <button
-              className="acct-x"
-              aria-label={t('关闭提示', 'Dismiss reminder')}
-              onClick={hideHint}
-            >
-              <X />
-            </button>
-          </div>
-          <p>
-            {t(
-              '登录后可打开自己的项目和对话。访客草稿会留在这里。',
-              'Sign in to open your own projects and chats. Guest drafts stay here.',
-            )}
-          </p>
-          <div className="acct-hint-actions">
-            <button onClick={launch}>{t('登录', 'Sign in')}</button>
-            <button onClick={hideHint}>{t('继续以访客身份使用', 'Continue as guest')}</button>
-          </div>
-        </div>
-      )}
       {open &&
-        createPortal(
-          <AccountDialog {...{ session, onSession, lang, unsaved }} close={() => show(false)} />,
-          document.body,
-        )}
+        (page ? (
+          createPortal(<SignInPage {...props} close={() => show(false)} />, document.body)
+        ) : (
+          <AccountPanel
+            {...props}
+            close={() => show(false)}
+            restoreFocus={() => trigger.current?.focus()}
+          />
+        ))}
     </div>
   )
 }
 
-function AccountDialog({
+function SignInPage({
   session,
   onSession,
   lang,
   unsaved,
   close,
-}: Omit<Props, 'disabled'> & { close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
+  editor,
+}: Props & { close: () => void }) {
+  const [pending, setPending] = useState(false)
+  const [register, setRegister] = useState(false)
+  const page = useRef<HTMLElement>(null)
+  const busy = useRef(false)
+  const t = (zh: string, en: string) => (lang === 'zh' ? zh : en)
+  const available = session.local || session.configured
+  const title = !available
+    ? t('登录暂不可用', 'Sign-in unavailable')
+    : register
+      ? t('创建本机账号', 'Create a local account')
+      : t('欢迎回来', 'Welcome back')
+  const back = editor ? t('返回编辑器', 'Back to editor') : t('返回工作区', 'Back to workspace')
+  useLayoutEffect(() => {
+    busy.current = pending
+  }, [pending])
+
+  // Keep unsent text, selections and editor state mounted behind this page.
+  useLayoutEffect(() => {
+    const root = document.getElementById('root')!
+    const previous = document.activeElement
+    root.inert = true
+    page.current?.focus({ preventScroll: true })
+    const marker = { ...history.state, pitchwickSignIn: Date.now() }
+    history.pushState(marker, '')
+    const back = () => {
+      if (busy.current) history.pushState(marker, '')
+      else close()
+    }
+    window.addEventListener('popstate', back)
+    return () => {
+      window.removeEventListener('popstate', back)
+      if (history.state?.pitchwickSignIn === marker.pitchwickSignIn) history.back()
+      root.inert = false
+      if (previous instanceof HTMLElement && previous.isConnected)
+        previous.focus({ preventScroll: true })
+    }
+  }, [])
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.stopPropagation()
+      if (!pending) close()
+    }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [pending, close])
+
+  return (
+    <main
+      id="acct-view"
+      className="acct-page"
+      ref={page}
+      lang={lang}
+      tabIndex={-1}
+      aria-labelledby="acct-title"
+    >
+      <div className="acct-side">
+        <header className="acct-nav">
+          <Wordmark />
+          <button disabled={pending} onClick={close} aria-label={back}>
+            <ArrowLeft aria-hidden />
+            <span>{back}</span>
+            <span>{t('返回', 'Back')}</span>
+          </button>
+        </header>
+        <section className="acct-center">
+          <div className="acct-entry">
+            <div className="acct-heading">
+              <h1 id="acct-title">{title}</h1>
+              <p>
+                {!available
+                  ? t(
+                      '请检查本机服务。你也可以返回工作区，继续以访客身份创作。',
+                      'Check the local server or return to your workspace to continue as a guest.',
+                    )
+                  : register
+                    ? t(
+                        '账号仅在此服务上可用。访客草稿会单独保留。',
+                        'Your account belongs to this server. Your guest drafts stay separate.',
+                      )
+                    : t(
+                        '登录后继续编辑你的项目，查看历史对话。',
+                        'Sign in to reopen your projects and chats.',
+                      )}
+              </p>
+            </div>
+            {unsaved && available && <Warning lang={lang} />}
+            {available ? (
+              <LoginForm
+                {...{ session, onSession, lang, register, setRegister, pending, setPending }}
+              />
+            ) : (
+              <button className="acct-submit" onClick={close}>
+                {t('继续以访客身份使用', 'Continue as guest')}
+              </button>
+            )}
+          </div>
+        </section>
+        <footer className="acct-foot">
+          <span>
+            <Monitor aria-hidden />
+            {t('访客草稿留在当前浏览器', 'Guest drafts stay in this browser')}
+          </span>
+          <License lang={lang} />
+        </footer>
+      </div>
+      <MarketPreview lang={lang} />
+    </main>
+  )
+}
+
+function AccountPanel({
+  session: { user },
+  lang,
+  unsaved,
+  onSession,
+  close,
+  restoreFocus,
+}: Props & { close: () => void; restoreFocus: () => void }) {
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
-  const [register, setRegister] = useState(false)
-  const { user, local, configured } = session
+  const panel = useRef<HTMLElement>(null)
   const t = (zh: string, en: string) => (lang === 'zh' ? zh : en)
-  const title = user
-    ? t('我的账号', 'My account')
-    : standalone
-      ? t('离线工作区', 'Offline workspace')
-      : register
-        ? t('创建本机账号', 'Create a local account')
-        : t('登录', 'Sign in')
-
   useEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-
+    const anchor = panel.current?.parentElement
+    const outside = (event: Event) => {
+      if (!pending && !anchor?.contains(event.target as Node)) close()
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.stopPropagation()
+      if (!pending) {
+        close()
+        restoreFocus()
+      }
+    }
+    document.addEventListener('pointerdown', outside, true)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside, true)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [pending, close, restoreFocus])
   async function signOut() {
     if (pending) return
     setPending(true)
@@ -278,145 +401,52 @@ function AccountDialog({
     }
   }
   return (
-    <dialog
-      className="acct-modal"
+    <section
+      id="acct-view"
+      ref={panel}
+      className="acct-panel"
       lang={lang}
-      aria-labelledby="acct-title"
-      ref={dialog}
-      onCancel={(e) => {
-        e.preventDefault()
-        if (!pending) close()
-      }}
-      onClick={(event) => {
-        if (event.target === dialog.current && !pending) close()
-      }}
+      aria-label={user ? t('我的账号', 'My account') : t('离线工作区', 'Offline workspace')}
     >
-      <div className="acct-content">
-        <div className="acct-heading">
-          <h2 id="acct-title">{title}</h2>
-          <button
-            className="acct-x"
-            aria-label={t('关闭', 'Close')}
-            disabled={pending}
-            onClick={close}
-          >
-            <X />
-          </button>
-        </div>
-        {user && (
+      {user ? (
+        <>
           <div className="acct-identity">
             <span className="acct-initial">
               {(user.name || user.email).slice(0, 1).toUpperCase()}
             </span>
             <div>
               <strong>{user.name || user.email}</strong>
-              {user.email && <small>{user.email}</small>}
-              <small>
-                {user.provider === 'local' ? t('本机账号', 'Local account') : 'Google'} ·{' '}
-                {t('已登录', 'Signed in')}
-              </small>
+              {user.name && user.email && <small>{user.email}</small>}
+              <small>{user.provider === 'local' ? t('本机账号', 'Local account') : 'Google'}</small>
             </div>
           </div>
-        )}
-        {standalone ? (
-          <p>
-            {t(
-              '离线版仅支持访客。请在本机服务中登录，离线项目保存在当前浏览器中。',
-              'The offline file supports guest access only. Open the local server to sign in. Offline projects stay in this browser.',
-            )}
-          </p>
-        ) : user ? (
-          <p>
-            {t(
-              '退出后将返回访客工作区。在这个浏览器重新登录同一账号，即可打开原有项目和对话。',
-              'Signing out returns you to the guest workspace. Sign back in on this browser to reopen your projects and chats.',
-            )}
-          </p>
-        ) : !configured && !local ? (
-          <p role="alert">
-            {t(
-              '账号服务暂不可用，请检查本机服务。你仍可继续以访客身份使用。',
-              'Sign-in is unavailable. Check the local server or continue as a guest.',
-            )}
-          </p>
-        ) : (
-          <p>
-            {register
-              ? t(
-                  '账号仅在这台电脑上可用。请设置一个独立密码，访客草稿不会迁移。',
-                  'This account works on this computer. Use a unique password. Guest drafts stay separate.',
-                )
-              : t(
-                  '登录以打开个人工作区，访客草稿会单独保留。',
-                  'Open your workspace on this browser. Guest drafts stay separate.',
-                )}
-          </p>
-        )}
-        {unsaved && !standalone && (
-          <p className="acct-warning">
-            {t(
-              '切换工作区将关闭未保存的内容。请先保存需要的版本。',
-              'Switching workspaces closes unsaved work. Save any changes you want to keep first.',
-            )}
-          </p>
-        )}
-        {user ? (
-          <>
-            {failed && (
-              <p role="alert">
-                {t(
-                  '未能确认退出，请检查连接并重试。',
-                  'Could not confirm sign-out. Check your connection and try again.',
-                )}
-              </p>
-            )}
-            <button className="acct-out" onClick={signOut} disabled={pending}>
-              <LogOut /> {pending ? t('正在退出…', 'Signing out…') : t('退出登录', 'Sign out')}
-            </button>
-          </>
-        ) : (
-          <>
-            {(local || configured) && (
-              <LoginForm
-                {...{ session, onSession, lang, register, setRegister, pending, setPending }}
-              />
-            )}
-            <button className="acct-guest" disabled={pending} onClick={close}>
-              {t('继续以访客身份使用', 'Continue as guest')}
-            </button>
-          </>
-        )}
-        <details className="acct-about">
-          <summary>{t('关于此工作区', 'About this workspace')}</summary>
-          {!standalone && !configured && (
-            <p>
-              {t('尚未配置 Google 登录。在 ', 'Google sign-in is not configured. In ')}
-              <a
-                href="https://console.cloud.google.com/auth/clients"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google Cloud ↗
-              </a>
+          <p>{t('退出后将返回访客工作区。', 'Sign out to return to guest drafts.')}</p>
+          {unsaved && <Warning lang={lang} />}
+          {failed && (
+            <p className="acct-error" role="alert">
               {t(
-                ' 创建 Web 客户端，添加以下 JavaScript 来源。',
-                ', create a web client and authorize this JavaScript origin.',
-              )}
-              <code>{location.origin}</code>
-              {t(
-                '在 .env 中设置 PITCHWICK_GOOGLE_CLIENT_ID 后重启本机服务。',
-                'Set PITCHWICK_GOOGLE_CLIENT_ID in .env and restart the server.',
+                '未能确认退出，请检查连接并重试。',
+                'Could not confirm sign-out. Check your connection and try again.',
               )}
             </p>
           )}
-          <small>
-            {t('界面使用小米 MiSans 字体。', 'Pitchwick uses MiSans by Xiaomi.')}{' '}
-            <a href={mediaUrl('/licenses/MiSans-License.pdf')} download="MiSans-License.pdf">
-              {t('字体许可', 'Font license')}
-            </a>
-          </small>
-        </details>
-      </div>
-    </dialog>
+          <button className="acct-out" onClick={signOut} disabled={pending}>
+            <LogOut />
+            {pending ? t('正在退出…', 'Signing out…') : t('退出登录', 'Sign out')}
+          </button>
+        </>
+      ) : (
+        <>
+          <strong>{t('离线工作区', 'Offline workspace')}</strong>
+          <p>
+            {t(
+              '项目保存在当前浏览器。请通过本机服务打开应用以登录。',
+              'Projects stay in this browser. Open the local server to sign in.',
+            )}
+          </p>
+        </>
+      )}
+      {!user && <License lang={lang} />}
+    </section>
   )
 }

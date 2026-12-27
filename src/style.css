@@ -231,8 +231,13 @@ svg {
   letter-spacing: -0.035em;
   margin-right: 8px;
 }
+.logo picture,
 .logo img {
-  width: 29px;
+  display: block;
+}
+.logo img {
+  width: 124px;
+  height: auto;
 }
 .projectName {
   flex-shrink: 1;
@@ -1236,7 +1241,7 @@ pre {
     max-width: 33vw;
     font: var(--type-compact);
   }
-  .logo,
+  .topbar .logo,
   .topbar .lang,
   .topbar .primary {
     font-size: 0;

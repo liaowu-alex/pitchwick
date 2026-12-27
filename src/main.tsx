@@ -412,7 +412,7 @@ function App({ session, onSession }: AccountProps) {
   }
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
-      if (desk || document.querySelector('dialog.acct-modal[open]')) return
+      if (desk || document.querySelector('.acct-page, .acct-panel')) return
       if ((e.target as Element)?.closest('input,select,textarea,[contenteditable]')) return
       if (
         e.code === 'Space' &&
@@ -717,8 +717,10 @@ function App({ session, onSession }: AccountProps) {
               onClick={() => leaveEditor('home')}
               aria-label={t('返回创作首页', 'Back to home')}
             >
-              <img src={mediaUrl('/mark.svg')} width="31" alt="" />
-              Pitchwick
+              <picture>
+                <source media="(max-width: 670px)" srcSet={mediaUrl('/wick.svg')} />
+                <img src={mediaUrl('/mark.svg')} alt="Pitchwick" />
+              </picture>
             </button>
             <span className="line" />
             <button className="projectName" onClick={() => open('rename')} title={titles.rename}>

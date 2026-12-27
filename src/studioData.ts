@@ -50,6 +50,7 @@ export type SessionData = Partial<VideoSpec> & {
   sku: string
   listing?: AmazonSource
   sample?: ProductKey
+  previewLang?: Lang
   changed: boolean
   lastRun?: string
   prompt: string
@@ -107,6 +108,20 @@ export const scripted = (d: SessionData) =>
   !d.changed &&
   d.script.length === 4 &&
   d.script.every((s) => s.trim() && s.length <= 180)
+// Only the latest saved reply may represent the current cut. Manual edits
+// can diverge from it, even when they happen to match an older reply.
+export function currentScriptTurn(d: SessionData) {
+  if (d.mode !== 'auto' || !scripted(d)) return -1
+  for (let i = d.turns.length - 1; i >= 0; i--) {
+    const saved = d.turns[i].script
+    if (!saved?.length) continue
+    return saved.length === d.script.length && saved.every((line, j) => line === d.script[j])
+      ? i
+      : -1
+  }
+  return -1
+}
+
 export const turn = (role: Turn['role'], text: string, script?: string[], tool?: Tool): Turn => ({
   role,
   text,
@@ -151,6 +166,34 @@ export function sampleTarget(market: MarketCode, channel: Channel, preferences?:
     market: preferences?.pickedMarket ? preferences.market : market,
     channel: preferences?.pickedChannel ? preferences.channel : channel,
   }
+}
+
+// A sample product may belong to a real draft. Only the built-in conversations
+// are previews, and only until the user changes them.
+export function isSamplePreview(d: SessionData) {
+  return d.previewLang !== undefined
+}
+
+export function previewChat(
+  current: SessionData,
+  key: ProductKey,
+  market: MarketCode,
+  channel: Channel,
+  lang: Lang,
+) {
+  if (
+    current.previewLang === lang &&
+    current.sample === key &&
+    current.market === market &&
+    current.channel === channel
+  )
+    return current
+  return example(key, market, channel, current.mode, lang, true)
+}
+
+export function editedSession(data: SessionData): SessionData {
+  const { previewLang, ...draft } = data
+  return { ...draft, updated: Date.now() }
 }
 
 export function example(
@@ -198,6 +241,7 @@ export function example(
     d.script = p.script
     d.stage = 2
     if (history) {
+      d.previewLang = language
       d.turns.push(
         turn(
           'user',
@@ -522,22 +566,38 @@ export function openShelf(owner: string) {
       request.onerror = () => reject(request.error)
     })
   }
-  async function write(active: string, entry?: SessionData, remove?: string) {
+  async function mutate(change: (tx: IDBTransaction) => void) {
     const conn = await db
     return new Promise<void>((resolve, reject) => {
       const tx = conn.transaction(['index', 'threads', 'ui'], 'readwrite')
       tx.oncomplete = () => resolve()
       tx.onabort = () => reject(tx.error)
+      change(tx)
+    })
+  }
+  function write(active: string, entry?: SessionData) {
+    return mutate((tx) => {
       tx.objectStore('ui').put(active, 'current')
       if (entry) {
         tx.objectStore('threads').put(entry, entry.id)
         tx.objectStore('index').put(summary(entry), entry.id)
       }
-      if (remove) for (const name of ['threads', 'index']) tx.objectStore(name).delete(remove)
+    })
+  }
+  function remove(id: string) {
+    return mutate((tx) => {
+      // The visible sample may differ from the last real draft on disk.
+      const ui = tx.objectStore('ui')
+      const selected = ui.get('current')
+      selected.onsuccess = () => {
+        if (selected.result === id) ui.delete('current')
+      }
+      for (const name of ['threads', 'index']) tx.objectStore(name).delete(id)
     })
   }
   return {
     write,
+    remove,
     list: () => read<Summary[]>('index'),
     selected: () => read<string | undefined>('ui', 'current'),
     load: (id: string) => read<SessionData | undefined>('threads', id),

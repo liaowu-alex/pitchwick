@@ -183,10 +183,9 @@
   gap: 9px;
 }
 .mkbrand img {
-  width: 36px;
-  background: #13262a;
-  border-radius: 11px;
-  padding: 6px;
+  display: block;
+  width: 136px;
+  height: auto;
 }
 .mkroot .mknew {
   min-height: 43px;

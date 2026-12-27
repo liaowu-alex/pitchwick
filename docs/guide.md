@@ -18,17 +18,17 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173/). Use the same port on later
 
 ## Sign in or continue as a guest
 
-On your first visit, choose **Continue as guest** to start immediately. You can always open **Sign in** in the upper right.
+Pitchwick opens directly into the guest workspace. To use an account, choose **Sign in** in the upper right of the workspace or editor. The full page shows the form on the left. On wider screens, you can switch between market examples on the right without changing your draft.
 
-1. For a new local account, choose **Create account**. Choose a username of 3–32 characters. Start with a letter or digit and use English letters, digits, dots, underscores or hyphens. Use a unique password of 12–128 characters. There is no password reset.
-2. Choose **Create account and sign in**. On later visits, enter the same username and password under **Sign in**.
-3. Save your work, then choose **your name or initial → Sign out**. A confirmation appears when you return to the guest workspace.
+1. Enter your local username and password, or choose **Create account**. For a new account, use 3–32 English letters, digits, dots, underscores or hyphens. Start with a letter or digit. Choose a unique password of 12–128 characters and keep it safe. There is no password reset.
+2. Check any error beside the username or password field. Submit the form to sign in. To leave either page without signing in, choose **Back** or press Escape. You return to the same screen with your draft intact.
+3. Open the menu under your avatar in the upper right. If you see an unsaved changes warning, save your work first. Choose **Sign out** to return to your guest workspace.
 
-| Sign in | My account |
+| Sign-in page | Account menu |
 | --- | --- |
-| ![Sign-in dialog with username, password, account creation and guest access](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/sign-in-en.png) | ![Local account identity and the Sign out button](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/my-account-en.png) |
+| ![Sign-in page with the local account form and market examples](images/sign-in-en.png) | ![The account menu under the avatar with the Sign out action](images/my-account-en.png) |
 
-Sessions last up to two hours and end when the server restarts. Local accounts belong to this installation. The server stores account records in `.pitchwick/accounts.sqlite` by default. Set `PITCHWICK_LOCAL_ACCOUNTS=0` and restart to disable local accounts.
+Sessions last up to two hours and end when the server restarts. If your session expires or you switch accounts in another tab, choose **Reopen workspace**. Local accounts belong to this installation. The server stores account records in `.pitchwick/accounts.sqlite` by default. Set `PITCHWICK_LOCAL_ACCOUNTS=0` and restart to disable local accounts.
 
 Guest and account projects and chats stay separate in this browser. They do not sync across devices. To move a guest project, export its backup and import it after signing in. On a shared computer, use separate browser profiles. Anyone with access to the same browser profile can access its local storage.
 
@@ -61,13 +61,20 @@ Supported TikTok Shop, Shopify, Temu and SHEIN links can supply the platform or 
 
 These are editable creative presets. Open **Templates** to filter by category or search by market, channel or brand. Preview a template and choose **Use with current product** to reuse its channel and opening style. The **Product library** includes sample headphones, facial serum, a jacket, sparkling water and a lamp.
 
+## Work in Auto or Cards
+
+1. Paste a listing or type a product name followed by one feature per line. Use the flag to choose a market and the platform icon to choose a channel. Attach photos with the image button. If it’s hidden on a narrow screen, select the sliders icon and choose **Settings → Product details**.
+2. Select **Auto** for a draft in chat or **Cards** for a guided review. A thin underline marks the active mode. Switching modes keeps the product, conversation and unfinished message together.
+3. In **Cards**, use the four icons beside the mode switch to revisit Product, Strategy, Storyboard or Review. Expand **Creative notes (optional)** on the Strategy step to add instructions. On a phone, tap **Chat** to expand the conversation.
+4. In **Auto**, the current storyboard opens beneath the reply. Choose **View this version** on an earlier reply to compare drafts. Opening an older version leaves your edits intact.
+
 ## Choose a Skill and a Model
 
-**Skill** sets the approach for the four shots. Choose Product pitch, Product demo, Creator review, Problem & solution, Storytelling, Before & after, First reaction or Mini-drama.
+Open **Settings → Skill** to choose an approach for the four shots. Choose Product pitch, Product demo, Creator review, Problem & solution, Storytelling, Before & after, First reaction or Mini-drama.
 
-Open **Model** to choose a video preset and a text planner separately. New conversations and page reloads start with **Local planner**, which uses templates and structured commands. External chat models appear only after you [configure a text provider](#optional-ai-localization-and-copy-editing). Sample copy follows the selected market. Check the language of any product facts you enter.
+Open **Settings → Model** to choose a video preset and a text planner separately. New conversations and page reloads start with **Local planner**, which uses templates and structured commands. External chat models appear only after you [configure a text provider](#optional-ai-localization-and-copy-editing). Sample copy follows the selected market. Check the language of any product facts you enter.
 
-![Model picker with the chat planner and video handoff presets](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/models-en.png)
+![Model picker with the chat planner and video handoff presets](images/models-en.png)
 
 The following options describe the local test interface. No video provider credentials are needed.
 
@@ -101,7 +108,7 @@ Click **Delivery** in the editor or select a saved project on the Delivery page.
 The Google button appears only after you configure a Web client ID. The offline HTML file does not load Google services.
 
 1. In [Google Auth Platform](https://console.cloud.google.com/auth/clients), configure your branding and audience. Create an OAuth client of type **Web application**. If your app is in testing, add your Google account as a test user.
-2. Add the exact address shown under **Sign in → About this workspace** to **Authorized JavaScript origins**, including the port and omitting the trailing slash. For example, use `http://127.0.0.1:4173` for this preview. For localhost, follow [Google’s setup guide](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) and add both `http://localhost` and the origin with the port. The popup flow uses a JavaScript callback.
+2. Under **Authorized JavaScript origins**, enter the scheme, host and port from your Pitchwick address bar. Omit the path, query and trailing slash. The default preview uses `http://127.0.0.1:4173`. For localhost, follow [Google’s setup guide](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) and add both `http://localhost` and the origin with the port. The Google account picker uses a JavaScript callback.
 3. Create `.env` from `.env.example` if necessary. Set `PITCHWICK_GOOGLE_CLIENT_ID` to the public Web client ID ending in `.apps.googleusercontent.com`. Keep the same port, restart the Node server and reload the page. No client secret is required.
 4. Choose **Sign in** and use the Google button. The server [verifies the ID token](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) before opening the Google account’s workspace.
 

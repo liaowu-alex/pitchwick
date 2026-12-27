@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1502 104 158 158" role="img" aria-label="Pitchwick">
+  <title>Pitchwick</title>
+  <style>
+    :root { color: #102825 }
+    .ember { fill: #fa5a22 }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #f9f8f0 }
+      .ember { fill: #ff8956 }
+    }
+  </style>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path class="ember" d="M1612 111C1621 165 1521 144 1521 211Q1521 239 1545 254C1559 214 1644 241 1644 169Q1644 134 1612 111Z"/>
+  </g>
+</svg>

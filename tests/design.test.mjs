@@ -116,3 +116,24 @@ test('Studio keeps its mark in navigation and names speakers without branded ava
   assert.doesNotMatch(studio + (await source('CampaignBoard')), /\/mark\.svg/)
   assert.match(studio, /className=\{'rs-msg ' \+ x.role\}\s+role="group"\s+aria-label=/)
 })
+
+test('Pitchwick uses one accessible wordmark and the compact flame also works offline', async () => {
+  const read = (path) => readFile(new URL(path, root), 'utf8')
+  const portable = await read('scripts/portable.mjs')
+  for (const asset of ['/mark.svg', '/wick.svg']) {
+    const svg = await read('public' + asset)
+    assert.match(svg, /<title>Pitchwick<\/title>/)
+    assert.doesNotMatch(svg, /<image\b|<text\b|<rect\b/)
+    assert.ok(portable.includes("'" + asset + "'"))
+  }
+  for (const name of ['Workspace', 'Account', 'main']) {
+    const view = await read('src/' + name + '.tsx')
+    assert.equal(view.match(/mediaUrl\('\/mark\.svg'\)/g)?.length, 1)
+    assert.match(view, /<img src=\{mediaUrl\('\/mark\.svg'\)\} alt="Pitchwick" \/>/)
+  }
+  assert.match(await read('index.html'), /rel="icon" href="\/wick\.svg"/)
+  assert.match(
+    await read('src/main.tsx'),
+    /<source media="\(max-width: 670px\)" srcSet=\{mediaUrl\('\/wick\.svg'\)\}/,
+  )
+})

@@ -11,7 +11,7 @@ const notices = (
   .join('\n\n')
   .replaceAll('<', '&lt;')
 const assets = {}
-for (const path of ['/demo/collection.png', '/demo/fizz.png', '/mark.svg']) {
+for (const path of ['/demo/collection.png', '/demo/fizz.png', '/mark.svg', '/wick.svg']) {
   assets[path] =
     'data:' +
     (path.endsWith('.svg') ? 'image/svg+xml' : 'image/png') +
@@ -44,7 +44,7 @@ await writeFile(
       '</body>',
       () => '<template id="ui-licenses"><pre>' + notices + '</pre></template></body>',
     )
-    .replace('href="/mark.svg"', 'href="' + assets['/mark.svg'] + '"')
+    .replace('href="/wick.svg"', 'href="' + assets['/wick.svg'] + '"')
     .replace(/<link rel="stylesheet"[^>]+>/, () => sheet)
     .replace(
       /<script type="module".*?<\/script>/,

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  currentScriptTurn,
   sampleTarget,
   entryMode,
   studioMode,
@@ -14,6 +15,9 @@ import {
   plan,
   blank,
   example,
+  previewChat,
+  isSamplePreview,
+  editedSession,
   scripted,
   valid,
   toolInput,
@@ -24,6 +28,54 @@ import { describeVideo, videoSpec, videoModels, presets } from '../src/studioMod
 import { parseRequest } from '../src/adPlan.ts'
 import { parseInput } from '../server/tools-catalog.mjs'
 import { campaigns } from '../src/campaigns.ts'
+
+test('opening a sample again keeps its preview, including the current card and mode', () => {
+  const headphones = (d) => previewChat(d, 'audio', 'US', 'tiktok', 'en')
+  const beauty = (d) => previewChat(d, 'serum', 'JP', 'amazon', 'en')
+  const draft = editedSession({ ...blank('ask'), prompt: 'Keep my draft' })
+  const preview = headphones(draft)
+  assert.notEqual(preview.id, draft.id)
+  assert.equal(isSamplePreview(preview), true)
+  assert.equal(headphones(headphones(preview)), preview)
+  const review = advanceCard(preview, 3, 'en')
+  assert.equal(headphones(review), review)
+  assert.equal(review.stage, 3)
+  const auto = studioMode(review, 'auto', 'en')
+  assert.equal(headphones(auto), auto)
+  const other = beauty(auto)
+  assert.equal(beauty(other), other)
+  assert.equal(other.sample, 'serum')
+  const localized = previewChat(other, 'serum', 'JP', 'amazon', 'zh')
+  assert.match(localized.turns[0].text, /帮我/)
+  for (const d of [preview, review, auto, other, localized, headphones(other)]) {
+    assert.equal(isSamplePreview(d), true)
+    assert.equal(d.updated, 0)
+  }
+  assert.equal(draft.prompt, 'Keep my draft')
+})
+
+test('the first edit saves one independent draft and keeps sample product imports distinct', () => {
+  for (const mode of ['ask', 'auto']) {
+    const preview = previewChat(blank(mode), 'audio', 'US', 'tiktok', 'en')
+    const edited = editedSession(applySettings(preview, { prompt: 'New opening' }))
+    assert.equal(isSamplePreview(edited), false)
+    assert.ok(!('previewLang' in edited))
+    assert.ok(edited.updated > 0)
+    assert.equal(edited.id, preview.id)
+    const sent = editedSession({
+      ...edited,
+      prompt: '',
+      turns: [...edited.turns, turn('user', edited.prompt)],
+    })
+    assert.equal(sent.id, edited.id)
+    assert.equal(editedSession(advanceCard(sent, 3, 'en')).id, sent.id)
+    const reopened = previewChat(sent, 'audio', 'US', 'tiktok', 'en')
+    assert.notEqual(reopened.id, sent.id)
+    assert.equal(reopened.turns.length, preview.turns.length)
+    assert.equal(sent.turns.at(-1).text, 'New opening')
+    assert.equal(isSamplePreview(example('audio', 'US', 'tiktok', mode, 'en')), false)
+  }
+})
 
 test('sample chat and review cards share one identity with independent shot revisions', () => {
   const a = example('audio', 'US', 'tiktok', 'auto', 'en', true)
@@ -327,4 +379,18 @@ test('all eight feature positions can lead the script without changing the sourc
   const bad = sideChat({ ...d, features: 'One' }, 'Emphasize selling point 2')
   assert.equal(bad.instructions, d.instructions)
   assert.match(bad.turns.at(-1).text, /Choose a selling point/)
+})
+
+test('auto chat expands one current script, preserving earlier replies and manual card edits', () => {
+  const d = example('audio', 'US', 'tiktok', 'auto', 'en', true)
+  const latest = d.turns.length - 1
+  const older = d.turns.find((x) => x.script).script
+  const before = structuredClone(d.turns)
+  assert.equal(currentScriptTurn(d), latest)
+  assert.equal(currentScriptTurn({ ...d, mode: 'ask' }), -1)
+  assert.equal(currentScriptTurn({ ...d, script: older }), -1)
+  assert.equal(currentScriptTurn({ ...d, changed: true }), -1)
+  assert.equal(currentScriptTurn({ ...d, turns: [...d.turns, turn('user', 'What next?')] }), latest)
+  assert.equal(currentScriptTurn({ ...d, turns: [] }), -1)
+  assert.deepEqual(d.turns, before)
 })
