@@ -8,7 +8,7 @@
 
 [快速开始](#快速开始) · [操作指南](docs/guide.zh-CN.md) · [界面设计](DESIGN.md) · [工具接口](docs/tools-api.md) · [导出实测](docs/verification.md)
 
-![Pitchwick 跨境首页，展示四个市场的商品示例和四种发布渠道](docs/images/home-zh.png)
+![Pitchwick 跨境首页，展示四个市场的商品示例和四种发布渠道](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/home-zh.png)
 
 ## 同一副红色耳机，四种开场
 
@@ -23,7 +23,11 @@
 | 英国 · GBP | A bit of red for a grey morning. | 双层巴士靠窗座位，阴天街景衬出耳机的红 |
 | 墨西哥 · MXN | ¿Qué rola va primero? | 上学路上按下播放键，引出今天的第一首歌 |
 
-![多市场对照，四种开场、独立币种和各站点的渠道文案](docs/images/markets-zh.png)
+![多市场对照，四种开场、独立币种和各站点的渠道文案](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/markets-zh.png)
+
+| 目标市场与币种 | 发布渠道与画幅 |
+| --- | --- |
+| ![选择目标市场和币种](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/market-picker-zh.png) | ![选择发布渠道和画幅](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/channel-picker-zh.png) |
 
 ## 快速开始
 
@@ -43,76 +47,70 @@ npm start
 
 打开 **四步卡片**，中间查看提取结果，右侧继续对话。以 FIZZ 血橙气泡水为例，点击 **使用这个示例**，发送「请突出第二个卖点」，就能把主推卖点从血橙风味切换为细腻气泡。
 
-![商品概览卡片，左侧展示商品图和卖点，右侧保留对话](docs/images/cards-zh.png)
+![商品概览卡片，左侧展示商品图和卖点，右侧保留对话](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/cards-zh.png)
+
+| 在对话中调整主卖点 | 查看创作策略和镜头顺序 |
+| --- | --- |
+| ![通过对话选中第二个卖点](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/conversation-zh.png) | ![技能和镜头安排](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/skills-zh.png) |
 
 1. **商品概览**　核对图片、商品名和卖点，确认每个描述都有商品资料支持。
 2. **创作策略**　选择创作技能、发布渠道和视频预设，检查每一镜准备讲什么。
 3. **分镜脚本**　直接编辑台词，或在右侧对话里指定只改某一镜。
 4. **核对方案**　核对四镜内容、时长和参数，确认测试前可先查看工具请求 JSON。
 
-![四镜分镜与右侧对话，只修改了第二镜的文案](docs/images/storyboard-zh.png)
+![四镜分镜与右侧对话，只修改了第二镜的文案](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/storyboard-zh.png)
 
 点击输入框里的 **自动**，商品、草稿和对话记录都会保留。下图展示同一条指令在改稿前后的区别，其余三镜保持不变。界面使用中文，面向美国市场的文案仍然是英文。
 
 > 把第2个镜头改成 Tiny bubbles. Big citrus flavor.
 
-![自动对话中可直接对照两版分镜](docs/images/auto-chat-zh.png)
+![自动对话中可直接对照两版分镜](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/auto-chat-zh.png)
 
-<details>
-<summary>展开查看新建对话、主卖点调整、创作策略和核对方案</summary>
-
-![新建对话与输入框内的模式切换](docs/images/studio-zh.png)
-![通过对话选中第二个卖点](docs/images/conversation-zh.png)
-![技能和镜头安排](docs/images/skills-zh.png)
-![核对分镜和交接参数](docs/images/review-zh.png)
-
-</details>
+| 新建自动对话 | 复核四镜和交接参数 |
+| --- | --- |
+| ![新建对话与输入框内的模式切换](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/studio-zh.png) | ![核对分镜和交接参数](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/review-zh.png) |
 
 ## 能导出什么
 
 **本地剪辑**　在 **多市场对照** 里点 **生成分镜，进入剪辑**。你可以同步对比三种开场，调整取景，锁定已确认的镜头。**交付中心** 可以用商品静态图、运镜和画面文字导出无声 H.264 MP4，也能导出 SRT 字幕、渠道文案、分镜和完整的 `.pitchwick.json` 项目备份。
 
-![剪辑台里同步对比同一款耳机的三种开场](docs/images/compare-zh.png)
+![剪辑台里同步对比同一款耳机的三种开场](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/compare-zh.png)
+
+| 调整单个镜头 | 导出成片与渠道文案 |
+| --- | --- |
+| ![剪辑台、时间线和镜头设置](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/editor-zh.png) | ![交付中心的成片与渠道文案](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/delivery-zh.png) |
 
 **视频工具接口**　在卡片或自动对话里点击 **查看交接报价** 可以预览工具请求。确认后扣除 20 个测试积分，返回本地任务回执。这里列出的模型是请求参数预设，当前不会调用外部视频服务，也不产生真实视频生成费用。需要本地化或改写时，可另行配置兼容 OpenAI 接口的文字模型。
 
-<details>
-<summary>展开查看市场与渠道选择、灵感模板、素材库、剪辑台和交付中心</summary>
+| 选择对话模型和视频预设 | 查看工具请求和测试报价 |
+| --- | --- |
+| ![视频模型预设和对话规划方式](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/models-zh.png) | ![视频任务交接与测试确认](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/handoff-zh.png) |
 
-![选择目标市场和币种](docs/images/market-picker-zh.png)
-![选择发布渠道和画幅](docs/images/channel-picker-zh.png)
-![灵感模板](docs/images/templates-zh.png)
-![商品素材库](docs/images/library-zh.png)
-![剪辑台、时间线和镜头设置](docs/images/editor-zh.png)
-![我的项目](docs/images/projects-zh.png)
-![交付中心的成片与渠道文案](docs/images/delivery-zh.png)
+| 工具箱与测试费用 | 测试积分与流水 |
+| --- | --- |
+| ![工具箱和测试积分](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/tools-zh.png) | ![积分余额与流水](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/credits-zh.png) |
 
-</details>
+## 管理商品和版本
 
-<details>
-<summary>展开查看模型、工具箱、积分流水和视频工具请求</summary>
+从商品素材库里挑选商品，套用适合渠道的灵感模板。进入剪辑后会保存独立的项目版本，方便以后按站点或渠道找回。
 
-![视频模型预设和对话规划方式](docs/images/models-zh.png)
-![工具箱和测试积分](docs/images/tools-zh.png)
-![积分余额与流水](docs/images/credits-zh.png)
-![视频任务交接与测试确认](docs/images/handoff-zh.png)
+| 商品素材库 | 灵感模板 |
+| --- | --- |
+| ![商品素材库](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/library-zh.png) | ![灵感模板](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/templates-zh.png) |
 
-</details>
+![我的项目](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/projects-zh.png)
 
 ## 账号与数据
 
 点右上角 **登录 → 创建账号**，即可使用独立的本机工作区。点 **用户名 → 退出登录** 可返回访客草稿。项目和对话保存在当前浏览器的当前站点下，换浏览器或端口前请先导出备份。Google 登录需要配置 Web 客户端 ID。单文件离线版仅支持访客。
 
-<details>
-<summary>展开查看登录、注册、退出和手机布局</summary>
+| 登录 | 创建本机账号 |
+| --- | --- |
+| ![登录](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/sign-in-zh.png) | ![创建本机账号](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/register-zh.png) |
 
-| 登录 | 注册 | 我的账号 |
-| --- | --- | --- |
-| ![登录](docs/images/sign-in-zh.png) | ![创建本机账号](docs/images/register-zh.png) | ![查看账号和退出登录](docs/images/my-account-zh.png) |
-
-<img src="docs/images/cards-mobile-zh.png" width="320" alt="手机窄屏下的卡片和对话框">
-
-</details>
+| 我的账号与退出入口 | 移动端四步卡片 |
+| --- | --- |
+| ![查看账号和退出登录](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/my-account-zh.png) | <img src="https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/cards-mobile-zh.png" width="220" alt="移动端卡片与对话框"> |
 
 ## 开发与配置
 

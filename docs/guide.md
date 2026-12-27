@@ -26,7 +26,7 @@ On your first visit, choose **Continue as guest** to start immediately. You can 
 
 | Sign in | My account |
 | --- | --- |
-| ![Sign-in dialog with username, password, account creation and guest access](images/sign-in-en.png) | ![Local account identity and the Sign out button](images/my-account-en.png) |
+| ![Sign-in dialog with username, password, account creation and guest access](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/sign-in-en.png) | ![Local account identity and the Sign out button](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/my-account-en.png) |
 
 Sessions last up to two hours and end when the server restarts. Local accounts belong to this installation. The server stores account records in `.pitchwick/accounts.sqlite` by default. Set `PITCHWICK_LOCAL_ACCOUNTS=0` and restart to disable local accounts.
 
@@ -67,7 +67,7 @@ These are editable creative presets. Open **Templates** to filter by category or
 
 Open **Model** to choose a video preset and a text planner separately. New conversations and page reloads start with **Local planner**, which uses templates and structured commands. External chat models appear only after you [configure a text provider](#optional-ai-localization-and-copy-editing). Sample copy follows the selected market. Check the language of any product facts you enter.
 
-![Model picker with the chat planner and video handoff presets](images/models-en.png)
+![Model picker with the chat planner and video handoff presets](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/models-en.png)
 
 The following options describe the local test interface. No video provider credentials are needed.
 

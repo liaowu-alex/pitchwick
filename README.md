@@ -8,7 +8,7 @@
 
 [Quick start](#quick-start) · [User guide](docs/guide.md) · [Design](DESIGN.md) · [Tool API](docs/tools-api.md) · [Export checks](docs/verification.md)
 
-![Pitchwick Home with the US, Japan, UK and Mexico examples and four sales channels](docs/images/home-en.png)
+![Pitchwick Home with the US, Japan, UK and Mexico examples and four sales channels](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/home-en.png)
 
 ## One pair of headphones, four openings
 
@@ -23,7 +23,11 @@ Open **Home → Riff Wireless Headphones → Plan campaign**. Switch markets to 
 | UK · GBP | A bit of red for a grey morning. | A brighter start to the bus ride |
 | Mexico · MXN | ¿Qué rola va primero? | A favorite song on the walk to class |
 
-![Market versions with four hooks and editable copy for the selected market](docs/images/markets-en.png)
+![Market versions with four hooks and editable copy for the selected market](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/markets-en.png)
+
+| Choose a market and currency | Choose a channel and format |
+| --- | --- |
+| ![Market selector with four local currencies](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/market-picker-en.png) | ![Channel selector with format and placement](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/channel-picker-en.png) |
 
 ## Quick start
 
@@ -43,76 +47,70 @@ Open [Pitchwick on port 4173](http://127.0.0.1:4173/?lang=en). Choose **Continue
 
 **Cards** keeps your conversation next to the work. Try **Use this sample** on the FIZZ card. Send **Lead with feature 2** to put the bubbles ahead of the blood orange flavor.
 
-![The FIZZ product card, source photos, selling points and assistant](docs/images/cards-en.png)
+![The FIZZ product card, source photos, selling points and assistant](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/cards-en.png)
+
+| Choose the lead benefit | Plan the shot sequence |
+| --- | --- |
+| ![The second feature becomes the lead benefit](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/conversation-en.png) | ![Skill and proposed shot order](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/skills-en.png) |
 
 1. **Product** · Check the images and claims against the listing.
 2. **Strategy** · Choose a skill, the channel and a video preset. Inspect the proposed shot order.
 3. **Storyboard** · Edit a line directly or ask for one change in chat.
 4. **Review** · Check the shots, timing and settings. Inspect the JSON request before confirming a test.
 
-![One line revised in the storyboard with the conversation visible on the right](docs/images/storyboard-en.png)
+![One line revised in the storyboard with the conversation visible on the right](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/storyboard-en.png)
 
 Switch to **Auto** in the message box. The product, draft and conversation follow you. The example below shows how one instruction changes the second line and keeps the other three intact.
 
 > Change shot 2 to Tiny bubbles. Big citrus flavor.
 
-![Auto chat showing the before and after versions of shot 2](docs/images/auto-chat-en.png)
+![Auto chat showing the before and after versions of shot 2](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/auto-chat-en.png)
 
-<details>
-<summary>See the empty workspace, the lead benefit, the strategy and the final review</summary>
-
-![New conversation with market, channel, skill and model controls](docs/images/studio-en.png)
-![The second feature becomes the lead benefit](docs/images/conversation-en.png)
-![Skill and proposed shot order](docs/images/skills-en.png)
-![Review of the four shots and video handoff](docs/images/review-en.png)
-
-</details>
+| Start a new chat | Check the final storyboard |
+| --- | --- |
+| ![New conversation with market, channel, skill and model controls](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/studio-en.png) | ![Review of the four shots and video handoff](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/review-en.png) |
 
 ## What you can export
 
 **Local editor.** From **Market versions**, choose **Build cuts and edit**. Compare three openings in sync, adjust framing, and lock the shots you want to keep. **Delivery** exports a silent H.264 MP4 made from stills, camera motion and on-screen text. You can also save SRT subtitles, channel copy, a storyboard and a complete `.pitchwick.json` project backup.
 
-![The editor comparing three opening cuts for the same headphones](docs/images/compare-en.png)
+![The editor comparing three opening cuts for the same headphones](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/compare-en.png)
+
+| Adjust a shot in the editor | Export a cut and channel copy |
+| --- | --- |
+| ![Editor with preview, timeline and shot controls](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/editor-en.png) | ![Delivery page with the selected cut and channel copy](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/delivery-en.png) |
 
 **Video tool.** In Cards or Auto chat, **Review handoff cost** previews a tool request. Confirming spends 20 test credits and returns a local task receipt. No external video is rendered or billed. The model menu lists request presets. An optional OpenAI-compatible text service can help with copy and localization.
 
-<details>
-<summary>Explore the market and channel menus, templates, library, editor and delivery</summary>
+| Choose a planner and preset | Inspect the tool request |
+| --- | --- |
+| ![Video presets and text planner](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/models-en.png) | ![Video request preview and test confirmation](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/handoff-en.png) |
 
-![Market selector with four local currencies](docs/images/market-picker-en.png)
-![Channel selector with format and placement](docs/images/channel-picker-en.png)
-![Reusable campaign templates](docs/images/templates-en.png)
-![Product library with sample products](docs/images/library-en.png)
-![Editor with preview, timeline and shot controls](docs/images/editor-en.png)
-![Saved projects](docs/images/projects-en.png)
-![Delivery page with the selected cut and channel copy](docs/images/delivery-en.png)
+| Tools and costs | Test credit ledger |
+| --- | --- |
+| ![Tool catalog and test costs](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/tools-en.png) | ![Test balance and credit ledger](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/credits-en.png) |
 
-</details>
+## Organize products and cuts
 
-<details>
-<summary>Inspect models, tools, test credits and the video handoff</summary>
+Choose an item from the product library and try a different channel template. Each trip to the editor saves a separate project you can reopen by market or channel.
 
-![Video presets and text planner](docs/images/models-en.png)
-![Tool catalog and test costs](docs/images/tools-en.png)
-![Test balance and credit ledger](docs/images/credits-en.png)
-![Video request preview and test confirmation](docs/images/handoff-en.png)
+| Product library | Campaign templates |
+| --- | --- |
+| ![Product library with sample products](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/library-en.png) | ![Reusable campaign templates](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/templates-en.png) |
 
-</details>
+![Saved projects](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/projects-en.png)
 
 ## Accounts and storage
 
 Choose **Sign in → Create account** for a separate local workspace. Choose your **name → Sign out** to return to the guest drafts. Projects and chats stay in this browser at this address. Export a backup before changing browsers or ports. Google sign-in requires a Web client ID. The portable HTML file supports guests only.
 
-<details>
-<summary>Account screens and the mobile layout</summary>
+| Sign in | Create a local account |
+| --- | --- |
+| ![Sign in](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/sign-in-en.png) | ![Create a local account](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/register-en.png) |
 
-| Sign in | Register | My account |
-| --- | --- | --- |
-| ![Sign in](docs/images/sign-in-en.png) | ![Create a local account](docs/images/register-en.png) | ![Account and sign out](docs/images/my-account-en.png) |
-
-<img src="docs/images/cards-mobile-en.png" width="320" alt="Pitchwick on a narrow screen with Cards and chat controls">
-
-</details>
+| My account and sign out | Cards on mobile |
+| --- | --- |
+| ![Account and sign out](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/my-account-en.png) | <img src="https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/cards-mobile-en.png" width="220" alt="Mobile cards and chat"> |
 
 ## Development
 

@@ -24,7 +24,7 @@ npm start
 2. 点 **Create account and sign in（创建账号并登录）**。下次在登录页输入同一组用户名和密码即可。
 3. 保存工作后，点右上角的 **用户名或首字母头像 → Sign out（退出登录）**。返回访客工作区时，页面会提示已退出。
 
-![登录窗口中的用户名、密码、创建账号和访客入口](images/sign-in-zh.png)
+![登录窗口中的用户名、密码、创建账号和访客入口](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/sign-in-zh.png)
 
 登录状态最多保留两小时，重启服务后需重新登录。本机账号仅在当前安装的服务上有效，账号记录默认保存在 `.pitchwick/accounts.sqlite`。如需禁用本机账号，设置 `PITCHWICK_LOCAL_ACCOUNTS=0` 后重启服务。
 
@@ -65,7 +65,7 @@ TikTok Shop、Shopify、Temu 和 SHEIN 的部分链接可识别平台或商品�
 
 打开 **Model** 可以分别选择文字规划方式和视频交接预设。新建对话或刷新页面后，默认使用 **Local planner**，通过本地模板和指令解析规划分镜。[配置文字模型](#可选的-ai-本地化与改写)后才会出现外部对话模型。示例商品文案随市场切换，自定义商品资料请自行核对语言。
 
-![模型选择框，包含对话规划方式和视频交接预设](images/models-zh.png)
+![模型选择框，包含对话规划方式和视频交接预设](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@3e852c87ea29b106100f7ebe95111e309a0d5edf/docs/images/models-zh.png)
 
 以下参数用于本地工具接口测试，无需视频供应商密钥。
 

@@ -11,6 +11,9 @@ test('the release includes the studio design guide and its local references', as
   const design = await readFile(new URL('DESIGN.md', root), 'utf8')
   const local = [...design.matchAll(/\]\(([^)#]+)(?:#[^)]+)?\)/g)]
     .map((match) => match[1])
+    .map((path) =>
+      path.replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/liaowu-alex\/pitchwick@[a-f0-9]{40}\//, ''),
+    )
     .filter((path) => !path.startsWith('https://'))
   for (const file of local) {
     const url = new URL(file, root)
