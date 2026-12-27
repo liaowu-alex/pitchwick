@@ -26,7 +26,7 @@ Pitchwick opens directly into the guest workspace. To use an account, choose **S
 
 | Sign-in page | Account menu |
 | --- | --- |
-| ![Sign-in page with the local account form and market examples](images/sign-in-en.png) | ![The account menu under the avatar with the Sign out action](images/my-account-en.png) |
+| ![Sign-in page with the local account form and market examples](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/sign-in-en.png) | ![The account menu under the avatar with the Sign out action](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/my-account-en.png) |
 
 Sessions last up to two hours and end when the server restarts. If your session expires or you switch accounts in another tab, choose **Reopen workspace**. Local accounts belong to this installation. The server stores account records in `.pitchwick/accounts.sqlite` by default. Set `PITCHWICK_LOCAL_ACCOUNTS=0` and restart to disable local accounts.
 
@@ -74,7 +74,7 @@ Open **Settings → Skill** to choose an approach for the four shots. Choose Pro
 
 Open **Settings → Model** to choose a video preset and a text planner separately. New conversations and page reloads start with **Local planner**, which uses templates and structured commands. External chat models appear only after you [configure a text provider](#optional-ai-localization-and-copy-editing). Sample copy follows the selected market. Check the language of any product facts you enter.
 
-![Model picker with the chat planner and video handoff presets](images/models-en.png)
+![Model picker with the chat planner and video handoff presets](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/models-en.png)
 
 The following options describe the local test interface. No video provider credentials are needed.
 

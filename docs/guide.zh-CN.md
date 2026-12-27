@@ -26,7 +26,7 @@ npm start
 
 | 登录页 | 账号菜单 |
 | --- | --- |
-| ![登录页左侧的本机账号表单与右侧的市场示例](images/sign-in-zh.png) | ![账号菜单与退出登录入口](images/my-account-zh.png) |
+| ![登录页左侧的本机账号表单与右侧的市场示例](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/sign-in-zh.png) | ![账号菜单与退出登录入口](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/my-account-zh.png) |
 
 登录状态最多保留两小时，重启服务后需重新登录。会话过期或在其他标签页切换账号时，点 **重新打开工作区**。本机账号仅在当前安装的服务上有效，账号记录默认保存在 `.pitchwick/accounts.sqlite`。如需禁用本机账号，设置 `PITCHWICK_LOCAL_ACCOUNTS=0` 后重启服务。
 
@@ -74,7 +74,7 @@ TikTok Shop、Shopify、Temu 和 SHEIN 的部分链接可识别平台或商品�
 
 打开 **设置 → 模型** 可以分别选择文字规划方式和视频交接预设。新建对话或刷新页面后，默认使用 **本地规划助手**，通过本地模板和指令解析规划分镜。[配置文字模型](#可选的-ai-本地化与改写)后才会出现外部对话模型。示例商品文案随市场切换，自定义商品资料请自行核对语言。
 
-![模型选择框，包含对话规划方式和视频交接预设](images/models-zh.png)
+![模型选择框，包含对话规划方式和视频交接预设](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/models-zh.png)
 
 以下参数用于本地工具接口测试，无需视频供应商密钥。
 

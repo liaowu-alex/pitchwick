@@ -8,7 +8,7 @@ Pitchwick helps a seller adapt one product brief to a destination market and a s
 
 English is the initial interface language. The header language switch changes the interface. The target market sets the intended campaign language and currency. Keep product facts and user edits intact when switching languages. The local planner uses market-specific phrasing and preserves supplied text, so sellers should check the language of the original facts before handoff.
 
-![Auto chat with a single toolbar below the message](docs/images/studio-en.png)
+![Auto chat with a single toolbar below the message](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/studio-en.png)
 
 ## Typography
 
@@ -122,7 +122,7 @@ Keep **Settings** closed by default. Opening it reveals three actions, each with
 
 **Auto** centers one conversation above a bottom composer. Show the latest valid storyboard once, including any more recent edits made in Cards. Fold older drafts under **View this version**. Expanding a reply lets the seller compare versions without applying an earlier edit. Keep samples behind **Try a sample product** until requested.
 
-![A seller revises one line of a four-shot draft in Auto chat](docs/images/auto-chat-en.png)
+![A seller revises one line of a four-shot draft in Auto chat](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/auto-chat-en.png)
 
 In Cards, the existing conversation moves to the right. Preserve the product, photos, unsent message, settings, shot edits, history and current step. Switching to Auto with a complete brief and no script can draft the first four shots locally. Wait if there is an unsent message or pending link. Never replace a partial script or send a paid request when changing modes. Credits and task history stay in the top bar.
 
@@ -130,7 +130,7 @@ In Cards, the existing conversation moves to the right. Preserve the product, ph
 
 Four small buttons next to the selector in Cards open Product, Strategy, Storyboard or Review. Give each button an accessible name and a tooltip. Use an accent and `aria-current="step"` for the active step. Disable steps that require missing data. The page heading shows the current step and position. Keep the next action below the results.
 
-![An example product with a photo gallery, benefits, proposed direction and a persistent chat composer](docs/images/cards-en.png)
+![An example product with a photo gallery, benefits, proposed direction and a persistent chat composer](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/cards-en.png)
 
 ### What belongs on each card
 
@@ -139,17 +139,17 @@ Four small buttons next to the selector in Cards open Product, Strategy, Storybo
 3. **Storyboard** places each editable line beside a suggested photo when available. Use a fine rule between shots. Reveal the input border on hover and a clearer focus ring during editing. A direct edit or a targeted chat command changes only the selected line. Going back and forward preserves unfinished lines. Wait for an explicit rebuild before replacing a draft after a strategy change.
 4. **Review** shows the current four shots and test settings. At a container width of 645 px or more, arrange the shots in one row of four equal columns. Stack them on narrower boards. Opening this page never confirms a test. Keep the review action unavailable when a shot is missing or settings have made the script stale. The quote dialog lets the seller inspect the JSON and test cost before confirmation. Suggested photo placement and timings are visual planning aids. The request carries the ordered asset IDs, copy and overall video settings.
 
-![A request to lead with the second benefit updates the product card](docs/images/conversation-en.png)
+![A request to lead with the second benefit updates the product card](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/conversation-en.png)
 
-![A single chat edit next to the four editable shots](docs/images/storyboard-en.png)
+![A single chat edit next to the four editable shots](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/storyboard-en.png)
 
-![Reviewing four shots and the handoff settings before requesting a quote](docs/images/review-en.png)
+![Reviewing four shots and the handoff settings before requesting a quote](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/review-en.png)
 
 ## Destination controls
 
 | Target market | Channel |
 | --- | --- |
-| ![Market menu showing the country, local language and currency](docs/images/market-picker-en.png) | ![Channel menu showing the platform, placement and aspect ratio](docs/images/channel-picker-en.png) |
+| ![Market menu showing the country, local language and currency](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/market-picker-en.png) | ![Channel menu showing the platform, placement and aspect ratio](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/channel-picker-en.png) |
 
 Use the same [market and channel components](src/MarketPickers.tsx) in both composers, Product details and market planning. The [market catalog](src/markets.ts) owns the labels, languages, currencies, platform names and ratios.
 
@@ -179,11 +179,11 @@ Within a native dialog, mount the list in the dialog's fixed overlay layer. Keep
 
 ## Skills and model choices
 
-![A strategy with the selected skill, opening copy and video preset](docs/images/skills-en.png)
+![A strategy with the selected skill, opening copy and video preset](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/skills-en.png)
 
 Choose **Settings → Skill** from either composer or click the current skill beside **Creative direction** on the board. Both open the same eight choices. Give each approach a short explanation. Keep creative instructions optional. A creator review must never invent personal experience or product claims.
 
-![Separate video and chat model settings](docs/images/models-en.png)
+![Separate video and chat model settings](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/models-en.png)
 
 Choose **Settings → Model** to select a text planner and a video preset. The video controls use [one shared preset catalog](server/video-presets.json). Expose only valid resolution and duration combinations. Repeat the chosen model, resolution, duration and channel ratio before confirmation. Label the handoff **Test only**. A successful test produces a receipt and a test credit entry. It does not produce a video.
 
@@ -225,7 +225,7 @@ As the composer narrows, shorten the row in stages. Collapse **Settings** to the
 
 | English, 390 px | Simplified Chinese, 390 px |
 | --- | --- |
-| ![Product brief and single-row composer on mobile](docs/images/cards-mobile-en.png) | ![The same board with Chinese interface labels](docs/images/cards-mobile-zh.png) |
+| ![Product brief and single-row composer on mobile](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/cards-mobile-en.png) | ![The same board with Chinese interface labels](https://cdn.jsdelivr.net/gh/liaowu-alex/pitchwick@a6e728464cc016162e968750b94a61d5e803e06a/docs/images/cards-mobile-zh.png) |
 
 ## Verification before release
 
